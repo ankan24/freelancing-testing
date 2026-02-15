@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Royal Spice | Our Menu</title>
+    <meta name="description" content="Explore our delicious menu including starters, main course, beverages and desserts.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">Royal Spice</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <button id="darkToggle">🌙</button>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>Our Menu</h1>
+    </section>
+
+    <!-- FILTER BUTTONS -->
+    <section class="menu-section container">
+
+        <div class="filter-buttons">
+            <button onclick="filterMenu('all')">All</button>
+            <button onclick="filterMenu('starter')">Starters</button>
+            <button onclick="filterMenu('main')">Main Course</button>
+            <button onclick="filterMenu('dessert')">Desserts</button>
+        </div>
+
+        <div class="menu-grid">
+
+            <!-- ITEM -->
+            <div class="menu-item starter">
+                <img src="images/dish1.jpg" loading="lazy">
+                <h3>Chicken Soup</h3>
+                <p>₹180</p>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+
+            <div class="menu-item main">
+                <img src="images/dish2.jpg" loading="lazy">
+                <h3>Butter Chicken</h3>
+                <p>₹320</p>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+
+            <div class="menu-item main">
+                <img src="images/dish3.jpg" loading="lazy">
+                <h3>Veg Biryani</h3>
+                <p>₹250</p>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+
+            <div class="menu-item dessert">
+                <img src="images/dish4.jpg" loading="lazy">
+                <h3>Chocolate Brownie</h3>
+                <p>₹150</p>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2024 Royal Spice. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

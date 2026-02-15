@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Royal Spice | Gallery</title>
+    <meta name="description" content="Explore our food gallery and restaurant ambiance.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">Royal Spice</div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <button id="darkToggle">🌙</button>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>Our Gallery</h1>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section container">
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="images/pic1.jpg" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/pic2.jpg" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/pic3.jpg" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/pic4.jpg" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/pic5.jpg" loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/pic6.jpg" loading="lazy">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <span class="close">&times;</span>
+        <img class="lightbox-img" id="lightbox-img">
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2024 Royal Spice. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
