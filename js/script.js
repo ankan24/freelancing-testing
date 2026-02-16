@@ -14,23 +14,114 @@ if (slides.length > 0) {
 }
 
 
-// DARK MODE
+// Custom animated select (for menu filter on mobile)
+document.querySelectorAll('.custom-select').forEach(sel => {
+    const trigger = sel.querySelector('.select-trigger');
+    const optionsBox = sel.querySelector('.options');
+    const options = sel.querySelectorAll('.option');
+
+    if (!trigger) return;
+
+    trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sel.classList.toggle('open');
+    });
+
+    options.forEach(opt => {
+        opt.addEventListener('click', (ev) => {
+            const value = opt.dataset.value || opt.getAttribute('data-value');
+            const label = opt.textContent.trim();
+            const display = trigger.querySelector('span');
+            if (display) display.textContent = label;
+            sel.classList.remove('open');
+            // call existing filter function
+            if (typeof filterMenu === 'function') filterMenu(value);
+        });
+    });
+});
+
+// Close custom selects when clicking outside
+document.addEventListener('click', () => {
+    document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
+});
+
+
+
+// DARK MODE (toggle icon + persistence)
 const toggle = document.getElementById("darkToggle");
 if (toggle) {
+    // initialize from localStorage or prefers-color-scheme
+    const saved = localStorage.getItem('theme');
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    if (saved === 'light' || (!saved && prefersLight)) {
+        document.body.classList.add('light');
+        toggle.textContent = '☀️';
+    } else {
+        document.body.classList.remove('light');
+        toggle.textContent = '🌙';
+    }
+
     toggle.addEventListener("click", () => {
-        document.body.classList.toggle("light");
+        const isLight = document.body.classList.toggle("light");
+        toggle.textContent = isLight ? '☀️' : '🌙';
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
     });
 }
 
-// MOBILE NAV TOGGLE
-const navToggle = document.getElementById('navToggle');
+// MOBILE NAV - BARE BONES
+var navToggle = document.getElementById('navToggle');
+var panel = null;
+var overlay = null;
+
 if (navToggle) {
-    navToggle.addEventListener('click', () => {
-        document.body.classList.toggle('nav-open');
-    });
-    // Close nav when a link is clicked
-    document.querySelectorAll('.nav-links a').forEach(a => {
-        a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+    navToggle.onclick = function() {
+        // Create panel on first click
+        if (!panel) {
+            panel = document.createElement('div');
+            panel.className = 'nav-panel';
+            var links = document.querySelector('.nav-links');
+            if (links) {
+                var clone = links.cloneNode(true);
+                panel.appendChild(clone);
+            }
+            document.body.appendChild(panel);
+        }
+        
+        // Create overlay on first click
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'nav-overlay';
+            overlay.onclick = function(e) {
+                e.stopPropagation();
+                closeNav();
+            };
+            document.body.appendChild(overlay);
+        }
+        
+        // Toggle visibility
+        var isVisible = panel.style.display === 'block';
+        if (isVisible) {
+            closeNav();
+        } else {
+            openNav();
+        }
+    };
+    
+    function openNav() {
+        if (panel) panel.style.display = 'block';
+        if (overlay) overlay.style.display = 'block';
+    }
+    
+    function closeNav() {
+        if (panel) panel.style.display = 'none';
+        if (overlay) overlay.style.display = 'none';
+    }
+    
+    // Close menu when a link is clicked
+    document.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A' && panel && panel.contains(e.target)) {
+            closeNav();
+        }
     });
 }
 

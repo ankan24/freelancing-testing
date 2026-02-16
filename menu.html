@@ -47,6 +47,20 @@
             <button onclick="filterMenu('dessert')">Desserts</button>
         </div>
 
+        <!-- Mobile animated dropdown fallback -->
+        <div class="custom-select" role="listbox" aria-label="Menu filter">
+            <div class="select-trigger" tabindex="0" aria-haspopup="listbox">
+                <span>All</span>
+                <span class="arrow">▾</span>
+            </div>
+            <div class="options" role="presentation">
+                <div class="option" data-value="all" role="option">All</div>
+                <div class="option" data-value="starter" role="option">Starters</div>
+                <div class="option" data-value="main" role="option">Main Course</div>
+                <div class="option" data-value="dessert" role="option">Desserts</div>
+            </div>
+        </div>
+
         <div class="menu-grid">
 
             <!-- ITEM -->
