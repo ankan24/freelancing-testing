@@ -68,6 +68,14 @@ if (toggle) {
     });
 }
 
+// LOGO CLICK - redirect home
+var logo = document.querySelector('.logo');
+if (logo) {
+    logo.onclick = function() {
+        window.location.href = 'index.html';
+    };
+}
+
 // MOBILE NAV - BARE BONES
 var navToggle = document.getElementById('navToggle');
 var panel = null;
