@@ -215,6 +215,60 @@ if(form){
 
 
 
+// NOTIFICATION TOAST -----------------------------------------------------
+(function(){
+    const notifBtn = document.getElementById('notifBtn');
+    let toastContainer = document.getElementById('toast-container');
+
+    function ensureContainer() {
+        if (!toastContainer) {
+            toastContainer = document.createElement('div');
+            toastContainer.id = 'toast-container';
+            toastContainer.setAttribute('aria-live', 'polite');
+            document.body.appendChild(toastContainer);
+        }
+        return toastContainer;
+    }
+
+    function createToast(msg, duration = 3000) {
+        ensureContainer();
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = msg;
+
+        t.addEventListener('click', () => {
+            t.classList.remove('visible');
+            t.addEventListener('transitionend', () => t.remove(), { once: true });
+        });
+
+        toastContainer.appendChild(t);
+        requestAnimationFrame(() => t.classList.add('visible'));
+
+        setTimeout(() => {
+            t.classList.remove('visible');
+            t.addEventListener('transitionend', () => t.remove(), { once: true });
+        }, duration);
+    }
+
+    function showThanks() { createToast('Thanks for visiting'); }
+
+    if (notifBtn) {
+        notifBtn.addEventListener('click', showThanks);
+    } else {
+        // In case script runs before navbar is rendered, delegate clicks
+        document.addEventListener('click', function(e){
+            const target = e.target;
+            if (!target) return;
+            if (target.id === 'notifBtn' || (target.closest && target.closest('#notifBtn'))) {
+                showThanks();
+            }
+        });
+    }
+})();
+
+
+
+
 
 
 

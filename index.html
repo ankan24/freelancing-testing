@@ -33,6 +33,7 @@
 
             <button class="nav-toggle" id="navToggle" aria-label="Open navigation">☰</button>
             <button id="darkToggle" aria-label="Toggle theme">🌙</button>
+            <button id="notifBtn" aria-label="Notifications">🔔</button>
         </div>
     </header>
 
@@ -77,16 +78,19 @@
             <div class="dish-grid">
                 <div class="dish">
                     <img src="images/dish1.jpg" loading="lazy" alt="Grilled chicken">
+                    <a href="menu.html" class="dish-btn">View Menu</a>
                     <h3>Grilled Chicken</h3>
                 </div>
 
                 <div class="dish">
                     <img src="images/dish2.jpg" loading="lazy" alt="Vegetarian thali">
+                    <a href="menu.html" class="dish-btn">View Menu</a>
                     <h3>Veg Special Thali</h3>
                 </div>
 
                 <div class="dish">
                     <img src="images/dish3.jpg" loading="lazy" alt="Italian pasta">
+                    <a href="menu.html" class="dish-btn">View Menu</a>
                     <h3>Italian Pasta</h3>
                 </div>
             </div>
@@ -97,9 +101,12 @@
     <!-- FOOTER -->
     <footer>
         <div class="container footer-content">
-            <p>&copy; 2024 Royal Spice. All rights reserved.</p>
+            <p>&copy; 2026 Royal Spice. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Toast container for in-page notifications -->
+    <div id="toast-container" aria-live="polite"></div>
 
     <script src="js/script.js"></script>
 

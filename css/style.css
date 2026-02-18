@@ -233,6 +233,42 @@ section {
     text-align: center;
 }
 
+/* Make dish a positioning context so button can overlay the image */
+.dish {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Small overlay button on dish images */
+.dish .dish-btn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.6);
+    /* color: #fff; */
+    color: #ff6b00;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 18px;
+    text-decoration: none;
+    z-index: 6;
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: transform 160ms ease, opacity 160ms ease;
+    opacity: 0.95;
+}
+
+/* Slight lift on hover */
+.dish .dish-btn:hover {
+    transform: translate(-50%, -52%) scale(1.02);
+}
+
+/* On small screens keep the button smaller */
+@media (max-width: 480px) {
+    .dish .dish-btn { padding: 5px 8px; font-size: 12px; }
+}
+
 .dish img {
     border-radius: 10px;
     transition: 0.3s;
@@ -272,6 +308,52 @@ html {
     transition: transform 150ms ease, background 150ms ease;
 }
 #darkToggle:active { transform: scale(0.96); }
+
+/* Notification button in navbar */
+#notifBtn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: transform 150ms ease, background 150ms ease;
+}
+#notifBtn:active { transform: scale(0.96); }
+
+/* Toast container and toast styles for in-page notifications */
+#toast-container {
+    position: fixed;
+    top: 80px; /* below navbar */
+    right: 20px;
+    z-index: 2200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none; /* allow clicks through empty areas */
+}
+
+.toast {
+    pointer-events: auto; /* enable interaction with the toast itself */
+    background: linear-gradient(180deg, rgba(20,20,20,0.98), rgba(10,10,10,0.95));
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    min-width: 180px;
+    max-width: 320px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    transform: translateY(-8px) scale(0.98);
+    opacity: 0;
+    transition: opacity 220ms ease, transform 220ms ease;
+    font-weight: 600;
+}
+.toast.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+@media (max-width: 480px) {
+    #toast-container { right: 12px; left: 12px; top: 70px; }
+    .toast { min-width: 0; width: auto; }
+}
 
 /* Make buttons feel app-like */
 .btn {
